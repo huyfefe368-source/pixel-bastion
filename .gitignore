@@ -1,0 +1,12 @@
+.godot/
+game/.godot/
+build/
+*.keystore
+*.jks
+.env
+node_modules/
+dist/
+*.apk
+*.ipa
+.DS_Store
+__pycache__/
