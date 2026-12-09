@@ -40,3 +40,17 @@
   color grade, HUD phân đoạn. Tất cả view-only, sim tất định không đổi.
 - Chế độ chụp chuỗi frame `--sequence=<dir> --frames=<n> --step=<ticks>`
   trong match_view để xuất GIF preview `docs/screens/m1-anim.gif`.
+
+## M1 art v2 (tham khảo Pixel Zombie Arena, user chỉ định 2026-12-09)
+
+- User bác bỏ art v1 (tối, tím, nhiễu, nhân vật nhỏ) và chỉ định tham
+  khảo Pixel Zombie Arena trên Roblox, làm giống phong cách đó. Art v2
+  vẽ nguyên bản theo phong cách: hero chibi anime đầu to tóc teal mắt
+  to, zombie xanh nhạt cute đầu tròn mắt đỏ, sàn sân thượng sáng sạch,
+  màu phẳng bão hoà, viền đậm, hiệu ứng/số sát thương to, combo counter.
+  Không sao chép asset/nhân vật của game tham khảo.
+- Lệch spec: bảng màu Bastion-40 (15.3) được mở rộng thêm 27 màu sáng
+  "bz*" trong palette.py; khung nhân vật 64px (spec 15.4: 32px) render
+  cao ~2 ô; sheet gói 8 cột (512x448) để qua giới hạn validate 512px.
+  Bỏ vignette/color grade/bụi môi trường của v1 cho cảnh sáng sạch.
+- Sim/balance/input/test vector không đổi; hash bot giữ nguyên.

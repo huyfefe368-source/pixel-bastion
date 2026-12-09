@@ -11,7 +11,7 @@ extends Node2D
 
 const TILE_PX: float = 32.0
 const TICK_DT: float = 1.0 / 30.0
-const CHAR_PX: float = 48.0
+const CHAR_PX: float = 64.0
 # Tile sheet indices (tools/art/build_m1_assets.py TILE_NAMES).
 const T_WALL_TOP := 8
 const T_WALL_FRONT := 9
@@ -52,6 +52,8 @@ var decals: Array[Dictionary] = []
 var damage_numbers: Array[Dictionary] = []
 var shake: float = 0.0
 var hurt_flash: float = 0.0
+var combo: int = 0
+var combo_timer: float = 0.0
 var anim_time: float = 0.0
 var phase_by_id: Dictionary = {}   # walk-cycle phase (cycles)
 var last_pos_by_id: Dictionary = {}
@@ -199,6 +201,9 @@ func _advance_phase(id: int, pos: Vector2) -> void:
 func _decay_fx(delta: float) -> void:
 	muzzle_timer = maxf(0.0, muzzle_timer - delta)
 	hurt_flash = maxf(0.0, hurt_flash - delta * 2.2)
+	combo_timer = maxf(0.0, combo_timer - delta)
+	if combo_timer <= 0.0:
+		combo = 0
 	recoil = maxf(0.0, recoil - delta * 26.0)
 	shake = maxf(0.0, shake - delta * 16.0)
 	for p in particles:
@@ -285,6 +290,8 @@ func _consume_events() -> void:
 						"age": 0.0, "text": str(int(e["dmg"])),
 						"crit": bool(e["crit"])})
 			"kill":
+				combo += 1
+				combo_timer = 3.0
 				death_at[int(e["id"])] = anim_time
 				_burst(pos + Vector2(0, -0.4), 16,
 						[Color("#a02e3c"), Color("#e0503f"),
@@ -337,6 +344,7 @@ func _draw() -> void:
 				randf_range(-shake, shake))
 	draw_set_transform(-camera + shake_offset, 0.0, Vector2.ONE)
 	_draw_tiles()
+	_draw_helipad()
 	_draw_decals()
 	_draw_props()
 	# Actors sorted by y for simple depth.
@@ -357,7 +365,6 @@ func _draw() -> void:
 	_draw_bullets()
 	_draw_particles()
 	_draw_damage_numbers()
-	_draw_ambient()
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	_draw_grade_and_vignette()
 
@@ -390,19 +397,19 @@ func _draw_tiles() -> void:
 				idx = T_GATE
 			else:
 				var r: int = h % 100
-				if r < 42:
+				if r < 55:
 					idx = 0
-				elif r < 72:
+				elif r < 85:
 					idx = 1
-				elif r < 78:
-					idx = 2
-				elif r < 82:
-					idx = 3
 				elif r < 88:
+					idx = 2
+				elif r < 91:
+					idx = 3
+				elif r < 94:
 					idx = 4
-				elif r < 93:
+				elif r < 96:
 					idx = 5
-				elif r < 97:
+				elif r < 98:
 					idx = 6
 				else:
 					idx = 7
@@ -413,9 +420,18 @@ func _draw_tiles() -> void:
 			if not world.is_wall_tile(tx, ty) \
 					and world.is_wall_tile(tx, ty - 1):
 				draw_rect(Rect2(tx * TILE_PX, ty * TILE_PX, TILE_PX, 9),
-						Color(0.05, 0.04, 0.1, 0.42))
+						Color(0.2, 0.2, 0.28, 0.25))
 				draw_rect(Rect2(tx * TILE_PX, ty * TILE_PX + 9, TILE_PX, 5),
-						Color(0.05, 0.04, 0.1, 0.2))
+						Color(0.2, 0.2, 0.28, 0.12))
+
+
+func _draw_helipad() -> void:
+	# Painted helipad-style circle at map center (decoration only).
+	var center := Vector2(world.width, world.height) * TILE_PX * 0.5
+	draw_circle(center, 168.0, Color("#8f8a7c"))
+	draw_circle(center, 160.0, Color("#a8a294"))
+	draw_arc(center, 150.0, 0, TAU, 72, Color("#f7f3ff"), 5.0)
+	draw_arc(center, 118.0, 0, TAU, 64, Color(0.56, 0.54, 0.49, 0.6), 3.0)
 
 
 func _draw_decals() -> void:
@@ -452,9 +468,10 @@ func _draw_props() -> void:
 
 
 func _char_rect(index: int, dir_row: int) -> Rect2:
-	# 18 frames per direction wrapped 9 cols x 2 rows (see builder).
-	return Rect2((index % 9) * CHAR_PX,
-			(dir_row * 2 + index / 9) * CHAR_PX, CHAR_PX, CHAR_PX)
+	# 54 frames packed 8 cols (see builder _sheet).
+	var idx: int = dir_row * 18 + index
+	return Rect2((idx % 8) * CHAR_PX, (idx / 8) * CHAR_PX,
+			CHAR_PX, CHAR_PX)
 
 
 func _draw_actor(tex: Texture2D, index: int, dir_row: int,
@@ -463,11 +480,11 @@ func _draw_actor(tex: Texture2D, index: int, dir_row: int,
 	var pos_px: Vector2 = pos_tiles * TILE_PX
 	# Soft ellipse shadow.
 	draw_set_transform(pos_px - camera, 0.0, Vector2(1.0, 0.42))
-	draw_circle(Vector2(0, 4), 15.0, Color(0.04, 0.03, 0.09, 0.42))
+	draw_circle(Vector2(0, 4), 19.0, Color(0.1, 0.1, 0.16, 0.30))
 	draw_set_transform(pos_px - camera, tilt,
 			Vector2(-1.0 if flip else 1.0, squash))
 	draw_texture_rect_region(tex,
-			Rect2(-CHAR_PX / 2.0, -40.0, CHAR_PX, CHAR_PX),
+			Rect2(-CHAR_PX / 2.0, -56.0, CHAR_PX, CHAR_PX),
 			_char_rect(index, dir_row), modulate)
 	draw_set_transform(-camera, 0.0, Vector2.ONE)
 
@@ -504,13 +521,13 @@ func _draw_zombie(z: Dictionary) -> void:
 	var hp: int = int(z["hp"])
 	var max_hp: int = int(world.cfg.get("zombie_hp", 40))
 	if hp < max_hp and not z["dead"]:
-		var bar_pos: Vector2 = pos * TILE_PX + Vector2(-13, -46)
-		draw_rect(Rect2(bar_pos - Vector2(1, 1), Vector2(28, 6)),
+		var bar_pos: Vector2 = pos * TILE_PX + Vector2(-16, -62)
+		draw_rect(Rect2(bar_pos - Vector2(1, 1), Vector2(34, 7)),
 				Color("#14111f"))
-		draw_rect(Rect2(bar_pos, Vector2(26, 4)), Color("#5a1f3a"))
+		draw_rect(Rect2(bar_pos, Vector2(32, 5)), Color("#5a1f3a"))
 		var frac: float = clampf(float(hp) / max_hp, 0.0, 1.0)
-		draw_rect(Rect2(bar_pos, Vector2(26.0 * frac, 4)), Color("#e0503f"))
-		draw_rect(Rect2(bar_pos, Vector2(26.0 * frac, 1)), Color("#ff9a73"))
+		draw_rect(Rect2(bar_pos, Vector2(32.0 * frac, 5)), Color("#ff3b30"))
+		draw_rect(Rect2(bar_pos, Vector2(32.0 * frac, 2)), Color("#ff9a73"))
 
 
 func _draw_player() -> void:
@@ -538,15 +555,15 @@ func _draw_player() -> void:
 
 
 func _draw_gun(pos_tiles: Vector2, gun_idx: int) -> void:
-	var grip_offset := Vector2(10, -15)
+	var grip_offset := Vector2(13, -20)
 	if world.p_body_dir == 2:
-		grip_offset = Vector2(-10, -15)
+		grip_offset = Vector2(-13, -20)
 	elif world.p_body_dir == 1:
-		grip_offset = Vector2(11, -13)
+		grip_offset = Vector2(14, -17)
 	elif world.p_body_dir == 3:
-		grip_offset = Vector2(11, -17)
+		grip_offset = Vector2(14, -23)
 	var aim_dir := Vector2.from_angle(world.p_aim * TAU / 4096.0)
-	var grip := Vector2(16, 27)
+	var grip := Vector2(28, 38)
 	if gun_anchors.size() == 32:
 		var g: Array = gun_anchors[gun_idx]["grip"]
 		grip = Vector2(float(g[0]), float(g[1]))
@@ -562,7 +579,7 @@ func _draw_gun(pos_tiles: Vector2, gun_idx: int) -> void:
 		var frame: int = clampi(int((0.09 - muzzle_timer) / 0.09 * 4.0), 0, 3)
 		draw_set_transform(mpos - camera,
 				world.p_aim * TAU / 4096.0, Vector2.ONE)
-		draw_texture_rect_region(tex_fx, Rect2(-13, -16, 32, 32),
+		draw_texture_rect_region(tex_fx, Rect2(-16, -24, 48, 48),
 				Rect2((FX_MUZZLE + frame) * 32, 0, 32, 32))
 		draw_set_transform(-camera, 0.0, Vector2.ONE)
 		# Brief light spill at the muzzle.
@@ -619,14 +636,14 @@ func _draw_damage_numbers() -> void:
 		var pos := Vector2(float(dn["x"]), float(dn["y"])) * TILE_PX \
 				+ Vector2(0, -rise)
 		var crit: bool = bool(dn["crit"])
-		var size: int = int((30.0 if crit else 21.0) * (0.55 + 0.45 * pop))
-		var color := Color("#ffd23f") if crit else Color.WHITE
+		var size: int = int((44.0 if crit else 32.0) * (0.55 + 0.45 * pop))
+		var color := Color("#ffcf3f") if crit else Color("#ff8a1e")
 		color.a = clampf(1.0 - maxf(0.0, age - 0.5) / 0.25, 0.0, 1.0)
 		var text: String = String(dn["text"]) + ("!" if crit else "")
 		draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER,
-				60, size, 5, Color(0.08, 0.07, 0.12, color.a))
+				80, size, 8, Color(0.05, 0.04, 0.08, color.a))
 		draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_CENTER,
-				60, size, color)
+				80, size, color)
 
 
 func _draw_ambient() -> void:
@@ -648,22 +665,12 @@ func _draw_ambient() -> void:
 
 
 func _draw_grade_and_vignette() -> void:
+	# Art v2: bright clean scene, no vignette/grade. Only hurt feedback.
 	var view: Vector2 = get_viewport_rect().size
-	# Subtle cool color grade.
-	draw_rect(Rect2(Vector2.ZERO, view), Color(0.16, 0.12, 0.35, 0.07))
-	# Vignette: layered edge strips.
-	for i in 7:
-		var a: float = 0.028 * float(7 - i)
-		var c := Color(0.03, 0.02, 0.07, a)
-		var inset: float = i * 9.0
-		draw_rect(Rect2(0, inset, view.x, 9), c)
-		draw_rect(Rect2(0, view.y - inset - 9, view.x, 9), c)
-		draw_rect(Rect2(inset, 0, 9, view.y), c)
-		draw_rect(Rect2(view.x - inset - 9, 0, 9, view.y), c)
 	if hurt_flash > 0.0:
 		draw_rect(Rect2(Vector2.ZERO, view),
-				Color(0.85, 0.16, 0.14, 0.16 * hurt_flash))
+				Color(0.85, 0.16, 0.14, 0.14 * hurt_flash))
 	if world != null and world.p_alive \
 			and float(world.p_hp) / maxi(1, world.p_max_hp) < 0.3:
-		var pulse: float = 0.10 + 0.07 * sin(anim_time * 5.0)
+		var pulse: float = 0.08 + 0.05 * sin(anim_time * 5.0)
 		draw_rect(Rect2(Vector2.ZERO, view), Color(0.7, 0.1, 0.12, pulse))

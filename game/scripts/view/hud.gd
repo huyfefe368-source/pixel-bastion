@@ -93,6 +93,16 @@ func _draw() -> void:
 				Color("#f7f3ff"))
 	_text(auto_rect.position + Vector2(28, 30), "AUTO", 26,
 			Color("#ffd23f") if auto_on else Color("#b3adce"))
+	# --- Combo counter (view-only), reference style.
+	if view.combo >= 2:
+		var cpos := Vector2(548, 96)
+		draw_string(font, cpos, "COMBO", HORIZONTAL_ALIGNMENT_LEFT, -1, 22,
+				Color("#1b1b2e"))
+		var ctext: String = "x%d" % view.combo
+		draw_string_outline(font, cpos + Vector2(0, 34), ctext,
+				HORIZONTAL_ALIGNMENT_LEFT, -1, 40, 8, Color("#1b1b2e"))
+		draw_string(font, cpos + Vector2(0, 34), ctext,
+				HORIZONTAL_ALIGNMENT_LEFT, -1, 40, Color("#ff8a1e"))
 	# --- Dash button bottom-right with cooldown sweep.
 	var dash_ready: bool = world.p_dash_cd <= 0
 	var center: Vector2 = InputMapper.DASH_CENTER
