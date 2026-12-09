@@ -22,3 +22,21 @@
 - Bot logic đặt ở `game/tests/sim_bot.gd` để CI dùng chung; `tools/sim_bot/bot.gd` là runner headless. Vector generator ở `tools/vectors/gen_vectors.gd`, scenario dùng chung ở `game/tests/vector_scenario.gd`.
 - Dữ liệu M1 chỉ gồm phần tử dùng tới (g101, c03, z01, map m01) trong `game/data/*.json`; parse toàn bộ bảng spec thuộc milestone nội dung (M2-M6).
 - Boot tự vào trận sau 1,2 giây (sảnh ở M5 theo spec mục 23); Esc/P tạm dừng, R chơi lại khi chết.
+
+## M1 art overhaul (sau phản hồi đồ hoạ xấu/thiếu chi tiết)
+
+- Sprite nhân vật tăng từ khung 32px (spec 15.4) lên 48px để đủ chi tiết
+  (mặt, trang phục, vết thương) và animation mượt: hero idle 4 / đi 8 /
+  chết 6 khung mỗi hướng, zombie đi 8 / đánh 4 / chết 6. Sheet gói 9 cột
+  x 2 hàng cho mỗi hướng để mỗi chiều PNG <= 512px (validate.py).
+- Pha đi bộ trong view tiến theo quãng đường di chuyển (không theo thời
+  gian) nên chân không trượt ở bất kỳ fps nào; nội suy tick 30 Hz giữ nguyên.
+- Súng g101 vẽ lại chi tiết hơn trong khung 48px, anchors grip/muzzle sinh
+  lại theo khung mới (chỉ là dữ liệu hiển thị, sim/test vector không đổi).
+- Tile m01 mở rộng 24 ô (8 biến thể sàn, tường nứt/hỏng, cổng, 8 props
+  trang trí không va chạm); phân bố biến thể sàn bằng hash nguyên trộn bit.
+- View thêm particles (máu, vỏ đạn, khói nòng, bụi dash), vệt máu tồn lưu,
+  số sát thương pop easing, recoil, tracer đạn, bụi môi trường, vignette +
+  color grade, HUD phân đoạn. Tất cả view-only, sim tất định không đổi.
+- Chế độ chụp chuỗi frame `--sequence=<dir> --frames=<n> --step=<ticks>`
+  trong match_view để xuất GIF preview `docs/screens/m1-anim.gif`.

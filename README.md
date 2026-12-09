@@ -48,7 +48,7 @@ Server online Node.js 20 + TypeScript nằm ở `server/` (chưa triển khai �
 ## Tiến độ milestone
 
 - [x] M0 (phần local): repo, cấu trúc thư mục, Boot scene, font, tools khung, 3 workflow CI. Nghiệm thu đầy đủ cần repo GitHub + 3 workflow xanh + artifact APK/IPA + tag `v0.0.1` tạo Release.
-- [x] M1: lõi chiến đấu — sim tất định 30 Hz (fixed-point Q16.16, xorshift32, hash FNV-1a, flow field), Xạ Thủ + pistol g101 (32 góc), zombie z01, joystick/WASD, auto-aim/auto-fire + ngắm tay, dash, HUD; art sinh bằng code; test unit + test vector + bot chơi 3 phút. Ảnh: `docs/screens/m1-combat.png`, `docs/screens/m1-assets.png`.
+- [x] M1: lõi chiến đấu — sim tất định 30 Hz (fixed-point Q16.16, xorshift32, hash FNV-1a, flow field), Xạ Thủ + pistol g101 (32 góc), zombie z01, joystick/WASD, auto-aim/auto-fire + ngắm tay, dash, HUD; art sinh bằng code; test unit + test vector + bot chơi 3 phút. Ảnh: `docs/screens/m1-combat.png`, `docs/screens/m1-assets.png`, GIF animation `docs/screens/m1-anim.gif`. Art overhaul: sprite 48px chi tiết, đi 8 khung/hướng, props + particles + HUD phân đoạn.
 - [ ] M2: wave, zombie, elite, boss đầu
 - [ ] M3: súng, nguyên tố, vật phẩm, BUY
 - [ ] M4: 14 class
@@ -67,4 +67,8 @@ $GODOT --headless --path game --script $PWD/tools/sim_bot/bot.gd
 python3 tools/art/build_m1_assets.py && python3 tools/art/validate.py game/assets
 xvfb-run -a $GODOT --path game res://scenes/match/Match.tscn -- \
   --screenshot=$PWD/docs/screens/m1-combat.png --ticks=4800
+# GIF preview: chụp 90 frame bot rồi ghép bằng Pillow
+mkdir -p /tmp/pb_seq
+xvfb-run -a $GODOT --path game res://scenes/match/Match.tscn -- \
+  --sequence=/tmp/pb_seq --ticks=2100 --frames=90 --step=2
 ```
