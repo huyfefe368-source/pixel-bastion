@@ -1,0 +1,1 @@
+{"content_version":"m1","enemies":[{"ai":"chase","attacks_per_sec":1.0,"damage":8,"diamond":2,"from_wave":1,"hp":40,"id":"z01","move_speed_tiles":2.0,"name_key":"ZED_Z01","radius_tiles":0.35}],"schema_version":1}

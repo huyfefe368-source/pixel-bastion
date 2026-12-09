@@ -6,6 +6,7 @@ extends SceneTree
 func _init() -> void:
 	var failures := 0
 	failures += _check_boot_scene()
+	failures += TestSim.new().run()
 	if failures > 0:
 		push_error("test_runner: %d failure(s)" % failures)
 		quit(1)
