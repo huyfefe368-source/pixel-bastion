@@ -6,7 +6,7 @@ Game 2D top-down bắn zombie theo wave, làm bằng **Godot 4.7.2** (renderer C
 
 1. Cài Godot **4.7.2** stable (đúng phiên bản ghim, kèm export templates cùng phiên bản).
 2. Mở Godot → Import → chọn `game/project.godot`.
-3. Chạy scene chính `game/scenes/boot/Boot.tscn` (hiện "PIXEL BASTION" + phiên bản).
+3. Chạy scene chính `game/scenes/boot/Boot.tscn` (hiện "PIXEL BASTION" + phiên bản, rồi vào trận M1). Điều khiển: joystick nổi nửa trái / WASD di chuyển, tự ngắm + tự bắn mặc định (F hoặc nút AUTO để tắt), kéo nửa phải hoặc giữ chuột phải để ngắm tay, Shift/Space hoặc nút DASH để lướt, Esc/P tạm dừng, R chơi lại khi chết.
 
 Viewport logic 640×360, stretch `viewport`, landscape.
 
@@ -48,7 +48,7 @@ Server online Node.js 20 + TypeScript nằm ở `server/` (chưa triển khai �
 ## Tiến độ milestone
 
 - [x] M0 (phần local): repo, cấu trúc thư mục, Boot scene, font, tools khung, 3 workflow CI. Nghiệm thu đầy đủ cần repo GitHub + 3 workflow xanh + artifact APK/IPA + tag `v0.0.1` tạo Release.
-- [ ] M1: lõi chiến đấu
+- [x] M1: lõi chiến đấu — sim tất định 30 Hz (fixed-point Q16.16, xorshift32, hash FNV-1a, flow field), Xạ Thủ + pistol g101 (32 góc), zombie z01, joystick/WASD, auto-aim/auto-fire + ngắm tay, dash, HUD; art sinh bằng code; test unit + test vector + bot chơi 3 phút. Ảnh: `docs/screens/m1-combat.png`, `docs/screens/m1-assets.png`.
 - [ ] M2: wave, zombie, elite, boss đầu
 - [ ] M3: súng, nguyên tố, vật phẩm, BUY
 - [ ] M4: 14 class
@@ -56,3 +56,15 @@ Server online Node.js 20 + TypeScript nằm ở `server/` (chưa triển khai �
 - [ ] M6–M7: đầy nội dung
 - [ ] M8–M10: online/co-op
 - [ ] M11: hoàn thiện
+
+## Test / bot / ảnh chụp (M1)
+
+```bash
+GODOT=~/workspace/tools/godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64
+$GODOT --headless --path game --import
+$GODOT --headless --path game --script res://tests/test_runner.gd
+$GODOT --headless --path game --script $PWD/tools/sim_bot/bot.gd
+python3 tools/art/build_m1_assets.py && python3 tools/art/validate.py game/assets
+xvfb-run -a $GODOT --path game res://scenes/match/Match.tscn -- \
+  --screenshot=$PWD/docs/screens/m1-combat.png --ticks=4800
+```

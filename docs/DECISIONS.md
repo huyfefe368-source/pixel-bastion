@@ -12,3 +12,13 @@
 - Thư mục rỗng giữ bằng `.gitkeep` để đúng cây thư mục mục 16.
 
 - iOS export preset uses placeholder App Store Team ID `ABCDE12345` (Godot refuses export with empty team ID); IPA is built unsigned and re-signed by the user (TrollStore/sideload), so the placeholder never reaches a signed build.
+
+## M1
+
+- Trig trong sim dùng CORDIC số nguyên (spec 5.1 cho phép bảng/CORDIC) thay vì bảng sin/cos 4096 phần tử: cùng thuật toán port sang TypeScript ở M8, test khóa độ chính xác (hướng chính xác tuyệt đối, round-trip aim lệch <= 8/4096).
+- Đóng gói 6 byte input (spec 6.3 không chốt thứ tự byte): move u16 LE, aim 12 bit + gun_select 4 bit, buttons u16 LE.
+- HP/sát thương dùng số nguyên thường (không centi): pistol g101 dmg 7 x hệ số Xạ Thủ 0.96 làm tròn xuống = 6/phát theo công thức 7.2.
+- Spawner chơi thử M1 (wave director là M2): 4 zombie đầu, thêm 1 con mỗi 75 tick, tối đa 12 con sống; chỉnh để bot sống đủ 3 phút với pistol khởi đầu.
+- Bot logic đặt ở `game/tests/sim_bot.gd` để CI dùng chung; `tools/sim_bot/bot.gd` là runner headless. Vector generator ở `tools/vectors/gen_vectors.gd`, scenario dùng chung ở `game/tests/vector_scenario.gd`.
+- Dữ liệu M1 chỉ gồm phần tử dùng tới (g101, c03, z01, map m01) trong `game/data/*.json`; parse toàn bộ bảng spec thuộc milestone nội dung (M2-M6).
+- Boot tự vào trận sau 1,2 giây (sảnh ở M5 theo spec mục 23); Esc/P tạm dừng, R chơi lại khi chết.
