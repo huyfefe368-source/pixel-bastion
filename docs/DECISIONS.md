@@ -10,3 +10,5 @@
 - `tools/data/build_data.py` ở M0 chỉ là khung kiểm tra (đọc `docs/SPEC.md`, báo kế hoạch sinh JSON), chưa sinh JSON nội dung; việc parse bảng đầy đủ thuộc các milestone nội dung.
 - `tools/art/validate.py`: alpha cho phép 0/255 và dải bóng ~45% (102–128); kích thước chỉ kiểm tra >0 và ≤512 px ở M0 (kiểm tra theo từng loại sprite khi có builder).
 - Thư mục rỗng giữ bằng `.gitkeep` để đúng cây thư mục mục 16.
+
+- iOS export preset uses placeholder App Store Team ID `ABCDE12345` (Godot refuses export with empty team ID); IPA is built unsigned and re-signed by the user (TrollStore/sideload), so the placeholder never reaches a signed build.
