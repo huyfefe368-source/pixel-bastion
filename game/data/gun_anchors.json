@@ -1,0 +1,428 @@
+{
+ "content_version": "m1",
+ "guns": {
+  "g101": {
+   "cols": 8,
+   "frame_size": 32,
+   "frames": [
+    {
+     "behind_body": false,
+     "flipped": false,
+     "frame": 0,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      27,
+      14
+     ]
+    },
+    {
+     "behind_body": false,
+     "flipped": false,
+     "frame": 1,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      27,
+      18
+     ]
+    },
+    {
+     "behind_body": false,
+     "flipped": false,
+     "frame": 2,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      27,
+      21
+     ]
+    },
+    {
+     "behind_body": false,
+     "flipped": false,
+     "frame": 3,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      26,
+      25
+     ]
+    },
+    {
+     "behind_body": false,
+     "flipped": false,
+     "frame": 4,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      24,
+      28
+     ]
+    },
+    {
+     "behind_body": false,
+     "flipped": false,
+     "frame": 5,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      21,
+      30
+     ]
+    },
+    {
+     "behind_body": false,
+     "flipped": false,
+     "frame": 6,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      19,
+      32
+     ]
+    },
+    {
+     "behind_body": false,
+     "flipped": false,
+     "frame": 7,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      15,
+      34
+     ]
+    },
+    {
+     "behind_body": false,
+     "flipped": false,
+     "frame": 8,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      12,
+      35
+     ]
+    },
+    {
+     "behind_body": false,
+     "flipped": true,
+     "frame": 9,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      3,
+      34
+     ]
+    },
+    {
+     "behind_body": false,
+     "flipped": true,
+     "frame": 10,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      -1,
+      32
+     ]
+    },
+    {
+     "behind_body": false,
+     "flipped": true,
+     "frame": 11,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      -3,
+      30
+     ]
+    },
+    {
+     "behind_body": false,
+     "flipped": true,
+     "frame": 12,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      -6,
+      28
+     ]
+    },
+    {
+     "behind_body": false,
+     "flipped": true,
+     "frame": 13,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      -8,
+      25
+     ]
+    },
+    {
+     "behind_body": false,
+     "flipped": true,
+     "frame": 14,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      -9,
+      21
+     ]
+    },
+    {
+     "behind_body": false,
+     "flipped": true,
+     "frame": 15,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      -9,
+      18
+     ]
+    },
+    {
+     "behind_body": false,
+     "flipped": true,
+     "frame": 16,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      -9,
+      14
+     ]
+    },
+    {
+     "behind_body": false,
+     "flipped": true,
+     "frame": 17,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      -8,
+      11
+     ]
+    },
+    {
+     "behind_body": false,
+     "flipped": true,
+     "frame": 18,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      -6,
+      7
+     ]
+    },
+    {
+     "behind_body": false,
+     "flipped": true,
+     "frame": 19,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      -4,
+      5
+     ]
+    },
+    {
+     "behind_body": true,
+     "flipped": true,
+     "frame": 20,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      -2,
+      2
+     ]
+    },
+    {
+     "behind_body": true,
+     "flipped": true,
+     "frame": 21,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      1,
+      0
+     ]
+    },
+    {
+     "behind_body": true,
+     "flipped": true,
+     "frame": 22,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      5,
+      -1
+     ]
+    },
+    {
+     "behind_body": true,
+     "flipped": true,
+     "frame": 23,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      8,
+      -1
+     ]
+    },
+    {
+     "behind_body": true,
+     "flipped": false,
+     "frame": 24,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      6,
+      -1
+     ]
+    },
+    {
+     "behind_body": true,
+     "flipped": false,
+     "frame": 25,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      10,
+      -1
+     ]
+    },
+    {
+     "behind_body": true,
+     "flipped": false,
+     "frame": 26,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      13,
+      -1
+     ]
+    },
+    {
+     "behind_body": true,
+     "flipped": false,
+     "frame": 27,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      17,
+      0
+     ]
+    },
+    {
+     "behind_body": true,
+     "flipped": false,
+     "frame": 28,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      20,
+      2
+     ]
+    },
+    {
+     "behind_body": false,
+     "flipped": false,
+     "frame": 29,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      22,
+      5
+     ]
+    },
+    {
+     "behind_body": false,
+     "flipped": false,
+     "frame": 30,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      24,
+      7
+     ]
+    },
+    {
+     "behind_body": false,
+     "flipped": false,
+     "frame": 31,
+     "grip": [
+      9,
+      17
+     ],
+     "muzzle": [
+      26,
+      11
+     ]
+    }
+   ]
+  }
+ },
+ "schema_version": 1
+}
